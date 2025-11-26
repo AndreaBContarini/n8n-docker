@@ -1,0 +1,6 @@
+FROM docker.n8n.io/n8nio/n8n:1.106.3
+USER root
+RUN apk add --no-cache docker-cli
+# Get the GID of the mounted docker socket and add node to that group
+RUN addgroup node $(stat -c '%g' /var/run/docker.sock 2>/dev/null || echo 'root')
+USER node
